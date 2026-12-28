@@ -1,0 +1,4 @@
+/* Localized versions of Info.plist keys (English) */
+"CFBundleDisplayName" = "DisplayPin";
+"CFBundleName" = "DisplayPin";
+"NSHumanReadableCopyright" = "Copyright © 2026 Sulhee. All rights reserved.";

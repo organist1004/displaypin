@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Build outputs
+build/
+Build/
+DerivedData/
+.build/
+*.app
+*.dmg
+*.zip
+
+# Xcode / SwiftPM
+xcuserdata/
+*.xcuserstate
+.swiftpm/

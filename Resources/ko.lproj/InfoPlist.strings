@@ -1,0 +1,4 @@
+/* Info.plist 현지화 키 (한국어) */
+"CFBundleDisplayName" = "화면자리";
+"CFBundleName" = "화면자리";
+"NSHumanReadableCopyright" = "Copyright © 2026 Sulhee. All rights reserved.";
