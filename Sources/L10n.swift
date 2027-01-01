@@ -70,7 +70,7 @@ enum L10n {
     }
 
     static var appName: String { tr("app.name", fallback: "DisplayPin") }
-    static var appVersionLine: String { tr("app.version_line", fallback: "DisplayPin v0.1.8") }
+    static var appVersionLine: String { tr("app.version_line", fallback: "DisplayPin v1.0.1") }
     static var unknownDisplay: String { tr("display.unknown", fallback: "Display") }
 
     static func statusDisplaysConnected(_ count: Int) -> String {

@@ -1,5 +1,5 @@
 "app.name" = "DisplayPin";
-"app.version_line" = "DisplayPin v0.1.8";
+"app.version_line" = "DisplayPin v1.0.1";
 "display.unknown" = "Display";
 "status.displays_connected" = "Displays connected: %d";
 "status.sidecar_included" = "Sidecar: Included";

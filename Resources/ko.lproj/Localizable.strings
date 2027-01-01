@@ -1,5 +1,5 @@
 "app.name" = "화면자리";
-"app.version_line" = "화면자리 v0.1.8";
+"app.version_line" = "화면자리 v1.0.1";
 "display.unknown" = "디스플레이";
 "status.displays_connected" = "연결된 디스플레이: %d대";
 "status.sidecar_included" = "Sidecar: 포함됨";

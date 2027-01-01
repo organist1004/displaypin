@@ -1,15 +1,19 @@
-# DisplayPin / 화면자리 v0.1.8 (Build 9)
+# DisplayPin / 화면자리 v1.0.1 (Build 12)
 
 Native macOS menu bar app that saves and restores multi-display arrangements configured in **System Settings → Displays** (pure CoreGraphics, zero `displayplacer` dependency).
 
 - **Official Name**: **DisplayPin** (English UI) / **화면자리** (Korean UI)
 - **Bundle ID**: `com.sulhee.displaypin`
-- **Version**: `0.1.8` (build `9`)
+- **Version**: `1.0.1` (build `12`)
 - **User Manual (EN/KO)**: See [`MANUAL.md`](MANUAL.md) for Sidecar auto-branching criteria, detected third-party apps, menu status meanings, and troubleshooting.
 
-## What Changed in v0.1.8 (Row 127 macOS 27.3 Wording Correction)
+## What Changed in v1.0.1
+- **Embedded PinSuite host**: The PinSuite unified-menu host is now embedded in the app itself, replacing the separate PinSuite app. The three Pin apps (DockPin, DisplayPin, WindowPin) share a single unified menu; an app that is running on its own hosts the unified menu by itself.
+- **Version bump**: `1.0.1` (`Build 12`). All v1.0.0 behavior remains unchanged.
+
+## What Changed in v1.0.0 (Row 127 macOS 27.3 Wording Correction)
 - **Removed nonexistent Sidecar toggle reference**: Confirmed on macOS 27.3 that System Settings does not expose a dedicated Sidecar auto-reconnect switch. Updated the closing sentence in `L10n.swift`, `en`/`ko` `Localizable.strings`, `README.md`, and `MANUAL.md` to instruct users solely to disconnect Sidecar in macOS System Settings.
-- **Version bump**: `0.1.8` (`Build 9`). All `v0.1.7` logic (`SidecarNoticeStore`, soft 1-line banner, 3-button sheet) remains unchanged.
+- **Version bump**: `1.0.0` (`Build 10`). All `v0.1.7` logic (`SidecarNoticeStore`, soft 1-line banner, 3-button sheet) remains unchanged.
 
 ## What Changed in v0.1.7 (Row 127 Sidecar Guidance)
 - **Soft menu bar banner when excluded Sidecar display is detected (`Sources/SidecarNoticeStore.swift`, `AppDelegate.swift`)**: Stays completely quiet during normal operation (no background popups or forced modals). When an excluded Sidecar display is newly detected, shows a 1-line clickable banner at the top of `statusMenu`.
@@ -61,7 +65,7 @@ DisplayPin excludes Sidecar displays from layout saving and restoring. When a Si
 
 ```bash
 chmod +x build_app.command
-./build_app.command                 # Signs with Developer ID (Team F2DX865UCS)
+./build_app.command                 # Signs with Developer ID (Team $TEAM_ID)
 ALLOW_ADHOC=1 ./build_app.command   # Local test build without Developer ID
 UNIVERSAL=1 ./build_app.command     # Optional arm64 + x86_64 universal build
 ```
@@ -76,14 +80,18 @@ UNIVERSAL=1 ./build_app.command     # Optional arm64 + x86_64 universal build
 
 ---
 
-# DisplayPin / 화면자리 v0.1.1 (빌드 2)
+# DisplayPin / 화면자리 v1.0.1 (빌드 12)
 
 Row 36 맥 실환경 테스트에서 발견된 **메뉴 무응답 버그**와 **`build_app.command` 파일 프로바이더 서명 결함**을 수정하고, Row 30–32 확정 이름(**DisplayPin / 화면자리**, `com.sulhee.displaypin`)을 반영한 패치 버전입니다.
 
 
-## v0.1.8 변경 사항 (127행 macOS 27.3 사실 정정)
+## v1.0.1 변경 사항
+- **PinSuite 호스트 내장**: PinSuite 통합 메뉴 호스트를 앱에 내장했습니다 (기존 별도 PinSuite 앱 방식을 대체합니다). 자리 시리즈 세 앱이 하나의 통합 메뉴를 공유합니다.
+- **버전 갱신**: `1.0.1` (`Build 12`). 기존 v1.0.0 기능은 그대로 유지됩니다.
+
+## v1.0.0 변경 사항 (127행 macOS 27.3 사실 정정)
 - **존재하지 않는 Sidecar 전용 토글 문구 제거**: macOS 27.3 실측 결과 시스템 설정에 Sidecar 전용 연결 유지 해제 토글이 없음을 확인해, 앱 내 한·영 문구(`L10n.swift`, `en`/`ko` `Localizable.strings`), `README.md` FAQ, `MANUAL.md`의 마지막 문장을 "macOS 시스템 설정에서 연결을 해제하세요."로 정정했습니다.
-- **버전 갱신**: `0.1.8` (`Build 9`). 기존 `v0.1.7` 기능(`SidecarNoticeStore`, 상단 1줄 소프트 배너, 3버튼 안내 시트)은 그대로 유지됩니다.
+- **버전 갱신**: `1.0.0` (`Build 10`). 기존 `v0.1.7` 기능(`SidecarNoticeStore`, 상단 1줄 소프트 배너, 3버튼 안내 시트)은 그대로 유지됩니다.
 
 ## v0.1.7 변경 사항 (127행 사이드카 안내 개선)
 - **제외된 Sidecar 감지 시 1줄 소프트 배너 (`Sources/SidecarNoticeStore.swift`, `AppDelegate.swift`)**: 평소에는 조용하게 유지하며(백그라운드 팝업·강제 모달 없음), 제외된 Sidecar 디스플레이가 새로 감지될 때만 메뉴바 드롭다운 최상단에 1줄 안내 배너를 노출합니다.
@@ -118,12 +126,3 @@ Row 36 맥 실환경 테스트에서 발견된 **메뉴 무응답 버그**와 **
 
 ## v0.1.2 변경 사항
 - **영문 표기 통일**: 기존 영문 표기를 `sulhee` / `Sulhee`로 통일했습니다(번들 ID `com.sulhee.displaypin`, 저작권 문구 `Copyright © 2026 Sulhee. All rights reserved.`). v0.1.1 기능 수정 사항은 그대로 유지됩니다.
-
----
-
-## Support / 후원
-
-DisplayPin is free. If it saves you time, you can support development with a voluntary PayPal donation — scan the QR code:
-화면자리는 무료입니다. 시간을 아껴 줬다면 PayPal QR 코드로 자발적 후원을 하실 수 있습니다.
-
-<img src="assets/paypal-qr.png" width="180" alt="PayPal donation QR / PayPal 후원 QR">

@@ -4,6 +4,7 @@ import ServiceManagement
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
+    private var pinSuiteEmbedded: PinSuiteEmbedded?
     /// Single persistent NSMenu reused across the entire app lifetime.
     /// Avoids swapping statusItem.menu during display reconfiguration / menu tracking.
     private let statusMenu = NSMenu()
@@ -20,6 +21,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusMenu.autoenablesItems = false
         statusMenu.delegate = self
         populateMenu(statusMenu)
+        pinSuiteEmbedded = PinSuiteEmbedded(
+            appId: "displaypin",
+            bundleId: "com.sulhee.displaypin",
+            version: "1.0.1",
+            ownStatusItem: statusItem,
+            ownMenu: statusMenu,
+            refreshMenuBlock: { [weak self] in
+                guard let self = self else { return }
+                self.populateMenu(self.statusMenu)
+                self.pinSuiteEmbedded?.publishMenuSnapshot()
+            },
+            isKoreanProvider: { Settings.shared.language.resolved == .ko }
+        )
         statusItem.menu = statusMenu
 
         NotificationCenter.default.addObserver(
@@ -31,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        pinSuiteEmbedded?.handleWillTerminate()
         screenChangeWorkItem?.cancel()
         screenChangeWorkItem = nil
         NotificationCenter.default.removeObserver(self)
@@ -38,8 +53,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func updateStatusButton() {
         guard let button = statusItem?.button else { return }
-        if let img = NSImage(systemSymbolName: "rectangle.3.group", accessibilityDescription: L10n.appName) {
+        if let img = Bundle.main.image(forResource: "MenuBarIcon")
+            ?? NSImage(systemSymbolName: "rectangle.3.group", accessibilityDescription: L10n.appName) {
+            img.size = NSSize(width: 18, height: 18)
             img.isTemplate = true
+            img.accessibilityDescription = L10n.appName
             button.image = img
         } else {
             button.title = "DP"
@@ -57,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuWillOpen(_ menu: NSMenu) {
         guard menu === statusMenu else { return }
         isMenuOpen = true
+        pinSuiteEmbedded?.verifyStateOnMenuOpen()
     }
 
     func menuDidClose(_ menu: NSMenu) {
@@ -65,6 +84,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if pendingMenuRefresh {
             pendingMenuRefresh = false
             populateMenu(statusMenu)
+            pinSuiteEmbedded?.publishMenuSnapshot()
         }
     }
 
@@ -93,6 +113,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             pendingMenuRefresh = true
         } else {
             populateMenu(statusMenu)
+            pinSuiteEmbedded?.publishMenuSnapshot()
         }
     }
 

@@ -1,4 +1,4 @@
-# DisplayPin / 화면자리 User Manual (v0.1.8 · Build 9)
+# DisplayPin / 화면자리 User Manual (v1.0.1 · Build 12)
 
 ---
 
@@ -51,7 +51,7 @@ When a third-party display app is active, DisplayPin also excludes **OpenDisplay
 - If a third-party display app is closed completely and no third-party virtual display remains active, DisplayPin automatically switches back to `Sidecar: Included` on the next menu open or display-change event.
 - Older `profiles.json` files saved with Sidecar entries stay compatible: legacy Sidecar entries are filtered automatically only when a third-party app is detected.
 - **DisplayPin** never edits display coordinates inside the app; arrange monitors in **System Settings → Displays** first, then save a profile.
-- **Sidecar notice (v0.1.8 / macOS 27.3)**: If you do not use Sidecar, disconnect it in macOS System Settings. (macOS 27.3 does not provide a separate Sidecar-only toggle.)
+- **Sidecar notice (v1.0.0 / macOS 27.3)**: If you do not use Sidecar, disconnect it in macOS System Settings. (macOS 27.3 does not provide a separate Sidecar-only toggle.)
 - **Safe Abort**: If any *managed* display in the selected profile is missing or ambiguous, DisplayPin aborts without changing any display.
 
 ---
@@ -105,5 +105,5 @@ When a third-party display app is active, DisplayPin also excludes **OpenDisplay
 - 서드파티 디스플레이 앱을 완전히 종료하고 활성 가상 디스플레이가 사라지면, 다음 메뉴 열기 또는 디스플레이 변경 이벤트 시 자동으로 `Sidecar: 포함됨`으로 전환됩니다.
 - 이전 버전에서 Sidecar가 포함된 상태로 저장된 `profiles.json`도 호환되며, 서드파티 앱이 활성화된 경우에만 레거시 Sidecar 항목이 자동으로 제외됩니다.
 - 화면자리 앱 안에서는 좌표를 편집하지 않습니다. **시스템 설정 → 디스플레이**에서 배치를 맞춘 뒤 프로필로 저장해 주세요.
-- **Sidecar 안내 (v0.1.8 / macOS 27.3)**: Sidecar를 쓰지 않는다면 macOS 시스템 설정에서 연결을 해제하세요. (macOS 27.3에는 Sidecar 전용 별도 토글이 없습니다.)
+- **Sidecar 안내 (v1.0.0 / macOS 27.3)**: Sidecar를 쓰지 않는다면 macOS 시스템 설정에서 연결을 해제하세요. (macOS 27.3에는 Sidecar 전용 별도 토글이 없습니다.)
 - **Safe Abort**: 관리 대상 모니터 중 하나라도 미연결 또는 중복 식별되면 어떤 화면도 변경하지 않고 안전하게 중단합니다.

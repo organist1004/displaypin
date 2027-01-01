@@ -3,10 +3,10 @@ set -euo pipefail
 
 APP_NAME="DisplayPin"
 BUNDLE_ID="com.sulhee.displaypin"
-VERSION="0.1.8"
-BUILD_NUMBER="9"
+VERSION="1.0.1"
+BUILD_NUMBER="12"
 MIN_MACOS="14.0"
-PREFERRED_TEAM_ID="F2DX865UCS"
+TEAM_ID="${TEAM_ID:-}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCES_DIR="${SCRIPT_DIR}/Sources"
@@ -71,6 +71,7 @@ SWIFT_FILES=(
   "${SOURCES_DIR}/SidecarNoticeStore.swift"
   "${SOURCES_DIR}/ProfileStore.swift"
   "${SOURCES_DIR}/DisplayManager.swift"
+  "${SCRIPT_DIR}/PinSuiteEmbedded/Sources/PinSuiteEmbedded.swift"
   "${SOURCES_DIR}/AppDelegate.swift"
   "${SOURCES_DIR}/main.swift"
 )
@@ -108,6 +109,9 @@ done
 
 if [[ -f "${SCRIPT_DIR}/Resources/AppIcon.icns" ]]; then
   cp "${SCRIPT_DIR}/Resources/AppIcon.icns" "${RESOURCES_DIR}/AppIcon.icns"
+  cp "${SCRIPT_DIR}/Resources/MenuBarIcon.png" "${RESOURCES_DIR}/MenuBarIcon.png"
+  cp "${SCRIPT_DIR}/Resources/MenuBarIcon@2x.png" "${RESOURCES_DIR}/MenuBarIcon@2x.png"
+  cp "${SCRIPT_DIR}/PinSuiteEmbedded/Resources/"*.png "${RESOURCES_DIR}/"
 else
   echo "ERROR: Missing app icon resource: ${SCRIPT_DIR}/Resources/AppIcon.icns" >&2
   exit 1
@@ -172,7 +176,7 @@ find_signing_identity() {
   identities="$(security find-identity -v -p codesigning 2>/dev/null || true)"
 
   local preferred
-  preferred="$(echo "${identities}" | grep "Developer ID Application" | grep "(${PREFERRED_TEAM_ID})" | head -n 1 | sed -n 's/.*"\(.*\)".*/\1/p' || true)"
+  preferred="$(echo "${identities}" | grep "Developer ID Application" | grep "(${TEAM_ID})" | head -n 1 | sed -n 's/.*"\(.*\)".*/\1/p' || true)"
   if [[ -n "${preferred}" ]]; then
     echo "${preferred}"
     return 0
@@ -199,7 +203,7 @@ else
     codesign --force --sign - "${APP_BUNDLE}"
   else
     cat >&2 <<EOF
-ERROR: No 'Developer ID Application' signing identity found (preferred Team ID: ${PREFERRED_TEAM_ID}).
+ERROR: No 'Developer ID Application' signing identity found (preferred Team ID: ${TEAM_ID}).
 Install your Developer ID certificate in Keychain, or run a local test build with:
   ALLOW_ADHOC=1 ./build_app.command
 EOF
